@@ -91,7 +91,7 @@
   </main>
   <div id="footer"></div>
 
-  <script src="assets/config.js?v=38"></script>
+  <script src="assets/config.js?v=39"></script>
   <script src="assets/api.js?v=14"></script>
   <script src="assets/common.js?v=27"></script>
   <script>
@@ -146,7 +146,7 @@
           '<div class="grand"><span>' + (receipt ? "Total diterima" : "Total tagihan") + "</span><span>" + rupiah(amount) + "</span></div></div></div>" +
         '<div class="words">Terbilang: ' + cap(terbilang(amount)) + " rupiah</div>" +
         (receipt
-          ? '<div class="box">Pembayaran melalui transfer ke <b>' + esc(r.payment) + "</b> telah <b>diverifikasi</b>. Peserta memperoleh akses penuh ke Portal Peserta: 20 modul, bahan presentasi PDF &amp; data latihan, sesi live, dan e-sertifikat.</div>"
+          ? '<div class="box">Pembayaran melalui transfer ke <b>' + esc(r.payment) + "</b> telah <b>diverifikasi</b>. Peserta memperoleh akses penuh ke Portal Peserta: 21 modul, bahan presentasi PDF &amp; data latihan, sesi live, dan e-sertifikat.</div>"
           : '<div class="box"><b>Cara pembayaran:</b> transfer <b>tepat ' + rupiah(r.total) + "</b> (termasuk kode unik) ke <b>" + esc(r.payment) +
             "</b>, lalu unggah bukti transfer di " + esc(API.base) + "konfirmasi.html. Kode akses materi dikirim ke email setelah pembayaran diverifikasi.</div>") +
         '<div class="ft"><div class="note">Dokumen ini diterbitkan secara elektronik oleh sistem pelatihan publichealth.id dan sah tanpa tanda tangan basah.<br>Dicetak ' +

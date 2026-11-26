@@ -10,11 +10,11 @@ tampil di header, hero, footer, email, dan sertifikat; nama/moto/tautan diatur d
 
 | Halaman | Untuk | Fungsi |
 |---|---|---|
-| `index.html` | Publik | Landing: hero, kuota kursi live, alur, fasilitas, kurikulum 20 modul, jadwal 6 sesi, biaya per kategori, FAQ |
+| `index.html` | Publik | Landing: hero, kuota kursi live, alur, fasilitas, kurikulum 21 modul, jadwal 6 sesi, biaya per kategori, FAQ |
 | `daftar.html` | Calon peserta | Formulir pendaftaran (unggah KTM untuk mahasiswa) → tagihan dengan **3 digit kode unik** → rekening → unggah bukti transfer |
 | `konfirmasi.html` | Calon peserta | Unggah bukti transfer belakangan & cek status (no. pendaftaran + email/WA) |
 | `masuk.html` | Peserta | Login dengan email + **kode akses**; kirim ulang kode ke email |
-| `portal.html` | Peserta aktif | 20 modul slide, progres belajar, jadwal + tautan Zoom & grup WA, unduh Paket Latihan (PDF per modul + data), sertifikat, profil |
+| `portal.html` | Peserta aktif | 21 modul slide, progres belajar, jadwal + tautan Zoom & grup WA, unduh Paket Latihan (PDF per modul + data), sertifikat, profil |
 | `materi/view.html` | Peserta aktif | Membuka slide Quarto yang **terenkripsi** |
 | `invoice.html` | Peserta / admin | **Invoice** (tagihan, cap *BELUM DIBAYAR*) dan **Kuitansi** (bukti pembayaran diterima, nomor `KW/MAD-R/2026/0001`, cap *LUNAS*, terbilang) — A4, cetak/simpan PDF |
 | `evaluasi.html` | Peserta aktif | **Evaluasi pelatihan** (model Kirkpatrick level 1–2): penyelenggaraan, materi, narasumber, tiap sesi, kompetensi *sebelum vs sesudah*, kepuasan, NPS, masukan terbuka & testimoni |
@@ -107,7 +107,7 @@ slide bertab dicetak lengkap: halaman *R Code* lalu halaman *Output*):
 node tools/export-pdf.mjs ../ppt     # → .cache-pdf/*.pdf (perlu Google Chrome)
 ```
 Lalu build materi (deck web + PDF + data `ppt/data`, semuanya terenkripsi). Peserta kelas gratis hanya mendapat PDF
-5 modul pengenalan + data.
+6 modul pengenalan + data.
 
 Setiap kali slide di `~/Github/ppt` diubah: render di RStudio/Quarto dulu, lalu
 ```bash
@@ -205,7 +205,7 @@ Halaman `kelas-gratis.html` (menu **Kelas Gratis** & banner di beranda). Alurnya
 1. Pembeli buku mendaftar dengan **no. pesanan buku** (aplikasi orderbuku) + no. WhatsApp yang sama → server mencocokkan ke
    Google Sheet orderbuku; bila pesanan berstatus *Dibayar/Diproses/Dikirim/Selesai* → **langsung Aktif** & kode akses dikirim.
    Buku dibeli di tempat lain → unggah **foto bukti pembelian** → admin memverifikasi di dashboard (filter *Kelas gratis*).
-2. Peserta gratis login di Portal: hanya **5 modul pengenalan** (Tentang Buku, Pendahuluan, Bab 6–8) yang terbuka; modul lain
+2. Peserta gratis login di Portal: hanya **6 modul pengenalan** (Tentang Buku, Pendahuluan, Workshop gtsummary, Bab 6–8) yang terbuka; modul lain
    terkunci (dienkripsi dengan kunci berbeda). Tab **Jadwal & Zoom** menampilkan kelas gratis; tab **⭐ Pelatihan Penuh** berisi penawaran.
 3. Saat mendaftar pelatihan penuh dengan **email yang sama** atau **no. pesanan buku** yang valid, server memberi **potongan**
    (`CONFIG.BOOK_DISCOUNT`), tercantum di tagihan, email, dan invoice. Kode akses kelas gratis tetap berlaku terpisah.

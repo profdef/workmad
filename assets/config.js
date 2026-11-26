@@ -11,7 +11,7 @@ if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location
 window.APP_CONFIG = {
   // Versi rilis — naikkan bersamaan dengan version.json setiap kali situs diperbarui,
   // agar browser peserta otomatis memuat ulang halaman versi terbaru (bukan dari cache).
-  APP_VERSION: "2026.11.15-2",
+  APP_VERSION: "2026.11.26-1",
 
   // URL Web App Google Apps Script (lihat README).
   // Biarkan kosong "" untuk MODE DEMO (data disimpan di browser saja).
@@ -60,8 +60,8 @@ window.APP_CONFIG = {
     ],
     benefits: [
       "Sesi live 2,5 jam bersama penulis buku",
-      "Akses 5 modul pengenalan (Tentang Buku, Pendahuluan, Bab 6–8)",
-      "Bahan presentasi PDF 5 modul pengenalan + data latihan",
+      "Akses 6 modul pengenalan (Tentang Buku, Pendahuluan, Workshop gtsummary, Bab 6–8)",
+      "Bahan presentasi PDF 6 modul pengenalan + data latihan",
       "Potongan biaya pelatihan penuh untuk pembeli buku",
       "Grup WhatsApp diskusi kelas gratis",
     ],
@@ -96,8 +96,8 @@ window.APP_CONFIG = {
   ],
 
   BENEFITS: [
-    "Akses 20 modul presentasi interaktif (slide Quarto revealjs)",
-    "Paket latihan: bahan presentasi PDF 20 modul (R Code & Output) + data latihan",
+    "Akses 21 modul presentasi interaktif (slide Quarto revealjs)",
+    "Paket latihan: bahan presentasi PDF 21 modul (R Code & Output) + data latihan",
     "6 sesi live via Zoom bersama narasumber",
     "E-sertifikat 18 JP dengan nomor verifikasi online",
     "Grup diskusi WhatsApp peserta",

@@ -29,7 +29,7 @@ const KEY_FILE = path.join(ROOT, ".materi-key");
 const KEY_FREE_FILE = path.join(ROOT, ".materi-key-free");
 // Deck pengenalan R, RStudio & Quarto yang terbuka untuk kelas gratis (pembeli buku).
 // Dienkripsi dengan kunci terpisah (MATERI_KEY_FREE); peserta penuh menerima kedua kunci.
-const FREE_DECKS = ["00-tentang-buku", "01-pendahuluan", "bab-06-mengenal-r-rstudio", "bab-07-dasar-pemrograman-r", "bab-08-reproducible-quarto"];
+const FREE_DECKS = ["00-tentang-buku", "01-pendahuluan", "02-reproducible-gtsummary", "bab-06-mengenal-r-rstudio", "bab-07-dasar-pemrograman-r", "bab-08-reproducible-quarto"];
 
 if (!fs.existsSync(path.join(PPT, "index.qmd"))) {
   console.error("Folder ppt tidak ditemukan / tidak berisi index.qmd: " + PPT);
@@ -123,7 +123,7 @@ for (const d of decks) {
   const f = path.join(PDF_DIR, d.slug + ".pdf");
   if (!fs.existsSync(f)) { warnings.push("PDF belum dibuat: " + d.slug + " (jalankan: node tools/export-pdf.mjs ../ppt)"); continue; }
   const buf = fs.readFileSync(f);
-  const label = /^\d+$/.test(d.n) ? "Bab " + String(d.n).padStart(2, "0") : d.slug.startsWith("00") ? "00" : "01";
+  const label = /^\d+$/.test(d.n) ? "Bab " + String(d.n).padStart(2, "0") : d.slug.slice(0, 2); // pengantar: 00, 01, 02, …
   const file = (label + " - " + d.title).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").slice(0, 90) + ".pdf";
   fs.writeFileSync(path.join(ENC, "pdf-" + d.slug + ".bin"), encrypt(buf, d.free ? KEY_FREE : KEY));
   pdfs.push({ slug: d.slug, file, size: buf.length, free: !!d.free });

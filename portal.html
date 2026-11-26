@@ -88,11 +88,11 @@
   </main>
   <div id="footer"></div>
 
-  <script src="assets/config.js?v=38"></script>
+  <script src="assets/config.js?v=39"></script>
   <script src="assets/api.js?v=14"></script>
   <script src="assets/common.js?v=27"></script>
   <script src="assets/materi.js?v=11"></script>
-  <script src="materi/catalog.js?v=22"></script>
+  <script src="materi/catalog.js?v=23"></script>
   <script>
   (async function () {
     const C = APP_CONFIG;
@@ -421,7 +421,7 @@
     if (FREEP) {
       const cats = Object.entries(C.CATEGORIES), disc = p.bookDiscount || FC.bookDiscount;
       $("upgradeBox").innerHTML = '<div class="eyebrow">Penawaran Pembeli Buku</div><h2 style="margin-top:.4em">Lanjutkan ke Pelatihan Penuh</h2>' +
-        '<p class="muted">20 modul lengkap, 6 sesi live, bahan presentasi PDF &amp; data latihan, evaluasi, dan e-sertifikat 18 JP. Sebagai pembeli buku, Anda mendapat potongan <b style="color:#fff">' + rupiah(disc) + "</b>.</p>" +
+        '<p class="muted">21 modul lengkap, 6 sesi live, bahan presentasi PDF &amp; data latihan, evaluasi, dan e-sertifikat 18 JP. Sebagai pembeli buku, Anda mendapat potongan <b style="color:#fff">' + rupiah(disc) + "</b>.</p>" +
         '<div class="prices" style="margin:14px 0">' + cats.map(([n, c]) => '<div class="price-card"><div class="cat">' + esc(n) +
           '</div><div class="small muted" style="text-decoration:line-through">' + rupiah(c.price) + '</div><div class="amt grad">' + rupiah(Math.max(0, c.price - disc)) + "</div></div>").join("") + "</div>" +
         '<div class="deadline" id="deadline"></div>' +

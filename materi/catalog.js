@@ -1,6 +1,6 @@
 // DIBUAT OTOMATIS oleh tools/build-materi.mjs
 window.MATERI = {
- "builtAt": "2026-10-15T02:52:56.131Z",
+ "builtAt": "2026-11-26T07:48:53.506Z",
  "parts": [
   {
    "label": "Pengantar",
@@ -18,6 +18,13 @@ window.MATERI = {
      "n": "ii",
      "title": "Pendahuluan: Epidemiologi, Kesehatan Masyarakat, dan Era Data",
      "desc": "Manajemen dan analisis data sebagai keterampilan inti",
+     "free": true
+    },
+    {
+     "slug": "02-reproducible-gtsummary",
+     "n": "iii",
+     "title": "Workshop: Reproducible Research dengan R & gtsummary",
+     "desc": "Konsep manajemen data, R & tidyverse, tabel univariat & bivariat (Framingham)",
      "free": true
     }
    ]
@@ -184,128 +191,134 @@ window.MATERI = {
    {
     "slug": "00-tentang-buku",
     "file": "00 - Tentang Buku Ini.pdf",
-    "size": 3633246,
+    "size": 3632166,
     "free": true
    },
    {
     "slug": "01-pendahuluan",
     "file": "01 - Pendahuluan Epidemiologi, Kesehatan Masyarakat, dan Era Data.pdf",
-    "size": 3144776,
+    "size": 3143694,
+    "free": true
+   },
+   {
+    "slug": "02-reproducible-gtsummary",
+    "file": "02 - Workshop Reproducible Research dengan R & gtsummary.pdf",
+    "size": 22714504,
     "free": true
    },
    {
     "slug": "bab-01-konsep-dasar-data",
     "file": "Bab 01 - Konsep Dasar Data dalam Epidemiologi.pdf",
-    "size": 3553182,
+    "size": 3551784,
     "free": false
    },
    {
     "slug": "bab-02-siklus-hidup-data",
     "file": "Bab 02 - Siklus Hidup Data Penelitian.pdf",
-    "size": 3439933,
+    "size": 3439003,
     "free": false
    },
    {
     "slug": "bab-03-tata-kelola-data",
     "file": "Bab 03 - Tata Kelola Data yang Baik.pdf",
-    "size": 3040719,
+    "size": 3039881,
     "free": false
    },
    {
     "slug": "bab-04-etika-privasi-keamanan",
     "file": "Bab 04 - Etika, Privasi, dan Keamanan Data Kesehatan.pdf",
-    "size": 3732801,
+    "size": 3732265,
     "free": false
    },
    {
     "slug": "bab-05-jenis-sumber-data",
     "file": "Bab 05 - Jenis dan Sumber Data Epidemiologi.pdf",
-    "size": 2939948,
+    "size": 2938910,
     "free": false
    },
    {
     "slug": "bab-06-mengenal-r-rstudio",
     "file": "Bab 06 - Mengenal R dan RStudio.pdf",
-    "size": 6073026,
+    "size": 6071485,
     "free": true
    },
    {
     "slug": "bab-07-dasar-pemrograman-r",
     "file": "Bab 07 - Dasar Pemrograman R untuk Epidemiologi.pdf",
-    "size": 4471014,
+    "size": 4470195,
     "free": true
    },
    {
     "slug": "bab-08-reproducible-quarto",
     "file": "Bab 08 - Reproducible Research dengan Quarto.pdf",
-    "size": 4001060,
+    "size": 3999756,
     "free": true
    },
    {
     "slug": "bab-09-impor-ekspor-data",
     "file": "Bab 09 - Impor, Ekspor, dan Struktur Data.pdf",
-    "size": 3829499,
+    "size": 3828400,
     "free": false
    },
    {
     "slug": "bab-10-pembersihan-transformasi",
     "file": "Bab 10 - Pembersihan dan Transformasi Data.pdf",
-    "size": 4851050,
+    "size": 4849288,
     "free": false
    },
    {
     "slug": "bab-11-penggabungan-rekode",
     "file": "Bab 11 - Penggabungan, Rekode, dan Manajemen Variabel.pdf",
-    "size": 4481391,
+    "size": 4479965,
     "free": false
    },
    {
     "slug": "bab-12-analisis-univariat",
     "file": "Bab 12 - Analisis Univariat.pdf",
-    "size": 5577068,
+    "size": 5575498,
     "free": false
    },
    {
     "slug": "bab-13-analisis-bivariat",
     "file": "Bab 13 - Analisis Bivariat.pdf",
-    "size": 4986833,
+    "size": 4985020,
     "free": false
    },
    {
     "slug": "bab-14-tabel-2x2-asosiasi",
     "file": "Bab 14 - Tabulasi Tabel 2×2 dan Ukuran Asosiasi.pdf",
-    "size": 5301599,
+    "size": 5299337,
     "free": false
    },
    {
     "slug": "bab-15-analisis-multivariat",
     "file": "Bab 15 - Analisis Multivariat.pdf",
-    "size": 5622653,
+    "size": 5620673,
     "free": false
    },
    {
     "slug": "bab-16-studi-kasus-surveilans",
     "file": "Bab 16 - Studi Kasus Surveilans Penyakit Menular.pdf",
-    "size": 8455910,
+    "size": 8453832,
     "free": false
    },
    {
     "slug": "bab-17-studi-kasus-survei",
     "file": "Bab 17 - Studi Kasus Survei Kesehatan Masyarakat.pdf",
-    "size": 4781281,
+    "size": 4779093,
     "free": false
    },
    {
     "slug": "bab-18-laporan-otomatis-quarto",
     "file": "Bab 18 - Studi Kasus Laporan Epidemiologi Otomatis.pdf",
-    "size": 4013463,
+    "size": 4011608,
     "free": false
    }
   ],
   "data": {
    "id": "data-latihan",
    "file": "data-latihan-mad.zip",
-   "size": 108862,
+   "size": 207506,
    "free": true
   }
  }
