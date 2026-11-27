@@ -349,21 +349,21 @@ const regs0 = call({ action: "list", key: K }).regs;
 const penuhAktif = regs0.filter((x) => (x.status === "Aktif" || x.status === "Lulus") && x.program !== "Gratis").length;
 let mc = be.gas.db().mailCount || 0;
 let out = be.run("kirimPengingat", new Date("2026-12-04T06:00:00Z"));
-ok(out.ok && out.session === penuhAktif && (be.gas.db().mailCount - mc) === out.session + out.pay && /Sesi 1 besok/.test(be.gas.db().mails.find((m) => /Pengingat: Sesi 1/.test(m.subject)).subject), "pengingat H-1 sesi 1 terkirim ke semua peserta penuh aktif", out);
+ok(out.ok && out.session === penuhAktif && (be.gas.db().mailCount - mc) === out.session + out.pay && /Sesi 1 & 2 besok/.test(be.gas.db().mails.find((m) => /Pengingat: Sesi 1/.test(m.subject)).subject), "pengingat H-1 sesi 1 & 2 (hari yang sama) terkirim ke semua peserta penuh aktif", out);
 out = be.run("kirimPengingat", new Date("2026-12-04T07:00:00Z"));
 ok(out.session === 0, "pengingat sesi tidak dobel pada jam berikutnya", out);
 out = be.run("kirimPengingat", new Date("2026-12-01T06:00:00Z"));
 ok(out.session === 0, "di luar 26 jam sebelum sesi → tidak ada pengingat sesi", out);
 // kuota menipis: sisakan cadangan, tunda sisanya
-props.REMIND_SES_2 = ""; props.__quota = String(10 + 2);
-out = be.run("kirimPengingat", new Date("2026-12-05T06:00:00Z"));
+props.__quota = String(10 + 2);
+out = be.run("kirimPengingat", new Date("2026-12-12T06:00:00Z"));
 ok(out.session === 2 && out.pending === penuhAktif - 2 && out.notes.length === 1, "kuota menipis → kirim sebagian, sisakan cadangan, tunda sisanya", out);
 props.__quota = "100";
-out = be.run("kirimPengingat", new Date("2026-12-05T07:00:00Z"));
+out = be.run("kirimPengingat", new Date("2026-12-12T07:00:00Z"));
 ok(out.session === penuhAktif - 2 && out.pending === 0, "jam berikutnya → sisa yang tertunda terkirim", out);
-const m23 = be.gas.db().mails.find((m) => /Pengingat: Sesi 2 & 3 besok/.test(m.subject));
-ok(m23 && /Manajemen Data di R/.test(m23.html) && /13\.00–16\.00/.test(m23.html) && props.REMIND_SES_2 === "" && (props["REMIND_SES_2-3"] || "").split(",").length === penuhAktif,
-  "Sesi 2 & 3 (hari yang sama) digabung dalam satu email per peserta", m23 && m23.subject);
+const m34 = be.gas.db().mails.find((m) => /Pengingat: Sesi 3 & 4 besok/.test(m.subject));
+ok(m34 && /Manajemen Data di R/.test(m34.html) && /Analisis Univariat/.test(m34.html) && /13\.00–16\.00/.test(m34.html) && (props["REMIND_SES_3-4"] || "").split(",").length === penuhAktif,
+  "Sesi 3 & 4 (hari yang sama) digabung dalam satu email per peserta", m34 && m34.subject);
 // pengingat tagihan: hanya Menunggu Pembayaran > 48 jam, sekali
 const unpaid = call({ action: "register", reg: Object.assign({}, base, { name: "Belum Bayar", email: "belumbayar@contoh.id", phone: "081255554444" }) }).reg;
 out = be.run("kirimPengingat", new Date(Date.now() + 3600e3));

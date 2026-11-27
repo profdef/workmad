@@ -53,9 +53,9 @@ var CONFIG = {
   // Jadwal sesi live (WIB) untuk pengingat email H-1. Samakan dengan SESSIONS & FREE_CLASS di assets/config.js.
   SESSIONS: [
     ["1", "2026-12-05 09:00", "Sabtu, 5 Desember 2026 · 09.00–12.00 WIB", "Pengantar & Konsep Dasar Data"],
-    ["2", "2026-12-06 09:00", "Minggu, 6 Desember 2026 · 09.00–12.00 WIB", "R, RStudio & Quarto"],
-    ["3", "2026-12-06 13:00", "Minggu, 6 Desember 2026 · 13.00–16.00 WIB", "Manajemen Data di R"],
-    ["4", "2026-12-13 09:00", "Minggu, 13 Desember 2026 · 09.00–12.00 WIB", "Analisis Univariat & Bivariat"],
+    ["2", "2026-12-05 13:00", "Sabtu, 5 Desember 2026 · 13.00–16.00 WIB", "R, RStudio & Quarto"],
+    ["3", "2026-12-13 09:00", "Minggu, 13 Desember 2026 · 09.00–12.00 WIB", "Manajemen Data di R"],
+    ["4", "2026-12-13 13:00", "Minggu, 13 Desember 2026 · 13.00–16.00 WIB", "Analisis Univariat & Bivariat"],
     ["5", "2026-12-20 09:00", "Minggu, 20 Desember 2026 · 09.00–12.00 WIB", "Tabel 2×2, Ukuran Asosiasi & Multivariat"],
     ["6", "2026-12-20 13:00", "Minggu, 20 Desember 2026 · 13.00–16.00 WIB", "Studi Kasus & Laporan Otomatis Quarto"],
     ["G", "2026-11-28 09:00", "Sabtu, 28 November 2026 · 09.00–11.30 WIB", "Kelas Pengenalan R, RStudio & Quarto"]

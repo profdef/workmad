@@ -11,7 +11,7 @@ if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location
 window.APP_CONFIG = {
   // Versi rilis — naikkan bersamaan dengan version.json setiap kali situs diperbarui,
   // agar browser peserta otomatis memuat ulang halaman versi terbaru (bukan dari cache).
-  APP_VERSION: "2026.11.26-1",
+  APP_VERSION: "2026.11.27-1",
 
   // URL Web App Google Apps Script (lihat README).
   // Biarkan kosong "" untuk MODE DEMO (data disimpan di browser saja).
@@ -83,11 +83,11 @@ window.APP_CONFIG = {
   SESSIONS: [
     { date: "Sabtu, 5 Desember 2026",  time: "09.00–12.00 WIB", topic: "Pengantar & Konsep Dasar Data", decks: "Pengantar, Bab 1–5", jp: 3,
       modules: ["00-tentang-buku", "01-pendahuluan", "bab-01-konsep-dasar-data", "bab-02-siklus-hidup-data", "bab-03-tata-kelola-data", "bab-04-etika-privasi-keamanan", "bab-05-jenis-sumber-data"] },
-    { date: "Minggu, 6 Desember 2026", time: "09.00–12.00 WIB", topic: "R, RStudio & Quarto", decks: "Bab 6–8", jp: 3,
+    { date: "Sabtu, 5 Desember 2026", time: "13.00–16.00 WIB", topic: "R, RStudio & Quarto", decks: "Bab 6–8", jp: 3,
       modules: ["bab-06-mengenal-r-rstudio", "bab-07-dasar-pemrograman-r", "bab-08-reproducible-quarto"] },
-    { date: "Minggu, 6 Desember 2026", time: "13.00–16.00 WIB", topic: "Manajemen Data di R", decks: "Bab 9–11", jp: 3,
+    { date: "Minggu, 13 Desember 2026", time: "09.00–12.00 WIB", topic: "Manajemen Data di R", decks: "Bab 9–11", jp: 3,
       modules: ["bab-09-impor-ekspor-data", "bab-10-pembersihan-transformasi", "bab-11-penggabungan-rekode"] },
-    { date: "Minggu, 13 Desember 2026", time: "09.00–12.00 WIB", topic: "Analisis Univariat & Bivariat", decks: "Bab 12–13", jp: 3,
+    { date: "Minggu, 13 Desember 2026", time: "13.00–16.00 WIB", topic: "Analisis Univariat & Bivariat", decks: "Bab 12–13", jp: 3,
       modules: ["bab-12-analisis-univariat", "bab-13-analisis-bivariat"] },
     { date: "Minggu, 20 Desember 2026", time: "09.00–12.00 WIB", topic: "Tabel 2×2, Ukuran Asosiasi & Multivariat", decks: "Bab 14–15", jp: 3,
       modules: ["bab-14-tabel-2x2-asosiasi", "bab-15-analisis-multivariat"] },
