@@ -1,6 +1,6 @@
 // DIBUAT OTOMATIS oleh tools/build-materi.mjs
 window.MATERI = {
- "builtAt": "2026-11-26T07:48:53.506Z",
+ "builtAt": "2026-11-28T00:44:23.926Z",
  "parts": [
   {
    "label": "Pengantar",
@@ -318,7 +318,7 @@ window.MATERI = {
   "data": {
    "id": "data-latihan",
    "file": "data-latihan-mad.zip",
-   "size": 207506,
+   "size": 209821,
    "free": true
   }
  }
