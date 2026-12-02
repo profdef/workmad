@@ -9,8 +9,8 @@
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=2">
   <title>Invoice & Kuitansi · Pelatihan MAD-R</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=38">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=39">
   <style>
     .doc-wrap { overflow: hidden; padding: 4px 0 24px; }
     .doc { width: 794px; min-height: 1123px; margin: 0 auto; background: #fff; color: #1f2340; position: relative; transform-origin: top left;
@@ -51,7 +51,12 @@
     .doc .ft { margin-top: auto; padding-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
     .doc .ft .note { font-size: 11px; color: #5b5f8a; max-width: 420px; }
     .doc .ft .sign { text-align: center; min-width: 220px; font-size: 12px; color: #5b5f8a; }
-    .doc .ft .sign b { display: block; color: #0d1340; font: 700 13px Poppins, sans-serif; border-top: 1.5px solid #0d1340; padding-top: 6px; margin-top: 54px; }
+    .doc .ft .sign { position: relative; min-width: 240px; }
+    .doc .ft .sign .ink { position: relative; height: 78px; margin-top: 2px; }
+    .doc .ft .sign .seal { position: absolute; left: 50%; top: -6px; width: 92px; height: 92px; margin-left: 10px; transform: rotate(-10deg); opacity: .78; }
+    .doc .ft .sign .script { position: absolute; left: 0; right: 0; bottom: -4px; font: 400 40px "Great Vibes", cursive; color: #1c2a8a; line-height: 1; transform: rotate(-4deg); white-space: nowrap; }
+    .doc .ft .sign b { display: block; color: #0d1340; font: 700 13px Poppins, sans-serif; border-top: 1.5px solid #0d1340; padding-top: 6px; }
+    .doc .ft .sign .esig { display: block; margin-top: 3px; font: 600 9.5px "JetBrains Mono", monospace; color: #6b6f95; letter-spacing: .02em; }
     .doc .motto { background: #0d1340; color: #fff; text-align: center; font: italic 600 12px Poppins, sans-serif; padding: 9px; letter-spacing: .06em; }
     .doc .motto span { color: #f87171; }
     @media print {
@@ -97,6 +102,12 @@
   <script>
   (async function () {
     const C = APP_CONFIG, T = C.TRAINING, O = C.ORGANIZER;
+    // Stempel digital bulat (SVG) untuk blok tanda tangan
+    const SEAL = '<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealArc" d="M60,60 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/></defs>' +
+      '<g fill="none" stroke="#7c3aed"><circle cx="60" cy="60" r="56" stroke-width="3"/><circle cx="60" cy="60" r="50" stroke-width="1"/><circle cx="60" cy="60" r="29" stroke-width="1.2"/></g>' +
+      '<text fill="#7c3aed" font-family="Poppins, sans-serif" font-weight="700" font-size="8.2" letter-spacing="0.6"><textPath href="#sealArc" startOffset="0" textLength="238" lengthAdjust="spacing">PUBLICHEALTH.ID · PELATIHAN MAD-R ·</textPath></text>' +
+      '<text x="60" y="62" text-anchor="middle" fill="#7c3aed" font-family="Poppins, sans-serif" font-weight="800" font-size="13">SAH</text>' +
+      '<text x="60" y="74" text-anchor="middle" fill="#7c3aed" font-family="JetBrains Mono, monospace" font-weight="700" font-size="6.5">ANGKATAN I</text></svg>';
     const $ = (id) => document.getElementById(id);
     renderChrome("");
     let doc = null, mode = "";
@@ -151,7 +162,9 @@
             "</b>, lalu unggah bukti transfer di " + esc(API.base) + "konfirmasi.html. Kode akses materi dikirim ke email setelah pembayaran diverifikasi.</div>") +
         '<div class="ft"><div class="note">Dokumen ini diterbitkan secara elektronik oleh sistem pelatihan publichealth.id dan sah tanpa tanda tangan basah.<br>Dicetak ' +
           esc(fmtDate(new Date().toISOString(), true)) + " WIB.</div>" +
-        '<div class="sign">Padang, ' + esc(d(receipt ? r.paidAt : r.createdAt)) + "<br>Penyelenggara<b>publichealth.id</b></div></div>" +
+        '<div class="sign">Padang, ' + esc(d(receipt ? r.paidAt : r.createdAt)) + "<br>Penyelenggara" +
+          '<div class="ink">' + SEAL + '<div class="script">publichealth.id</div></div>' +
+          "<b>publichealth.id</b><span class=\"esig\">✓ Ditandatangani secara elektronik<br>" + esc(receipt ? r.receiptNo : r.invoiceNo) + "</span></div></div>" +
         '</div><div class="motto">publichealth.id · <span>' + esc(O.motto) + "</span></div>";
       $("docWrap").classList.remove("hidden");
       $("bar").classList.remove("hidden");

@@ -379,10 +379,10 @@
     actions.push('<button class="btn btn-sm btn-bad" data-act="delete">🗑 Hapus</button>');
 
     $("dlgBody").innerHTML = '<dl class="kv">' + kv.map(([k, v]) => "<dt>" + k + "</dt><dd>" + (v || '<span class="muted">—</span>') + "</dd>").join("") + "</dl>" +
-      '<div class="dlg-actions">' + actions.join("") + "</div>" +
+      '<div class="dlg-actions">' + actions.join("") + "</div>" + '<div class="file-view" id="fileView"></div>' +
       '<div class="row" style="margin-top:16px"><div class="field"><label for="eName">Nama di sertifikat</label><input id="eName" value="' + esc(r.name) + '"></div>' +
       '<div class="field"><label for="eNote">Catatan admin</label><input id="eNote" value="' + esc(r.adminNote) + '"></div></div>' +
-      '<button class="btn btn-sm" data-act="save">Simpan perubahan</button><div id="dlgMsg"></div><div class="file-view" id="fileView"></div>';
+      '<button class="btn btn-sm" data-act="save">Simpan perubahan</button><div id="dlgMsg"></div>';
     $("dlgBody").querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => act(r, b.dataset.act, b)));
     if (!$("dlg").open) $("dlg").showModal();
   }
@@ -395,9 +395,27 @@
         sessionStorage.setItem("mad_doc", JSON.stringify({ id: r.id, admin: key }));
         window.open("invoice.html", "_blank");
       } else if (a === "proof" || a === "ktm" || a === "book" || a === "task") {
+        const fv = $("fileView");
+        const label = { proof: "Bukti transfer", ktm: "Kartu mahasiswa (KTM)", book: "Bukti pembelian buku", task: "Tugas akhir" }[a];
+        fv.innerHTML = '<div class="alert alert-info">⏳ Memuat ' + esc(label.toLowerCase()) + "…</div>";
+        fv.scrollIntoView({ block: "nearest" });
         const f = await API.file(key, r.id, a);
-        $("fileView").innerHTML = (!f.dataUrl ? '<p class="small muted">File ' + esc(f.name || "tugas") + " dibuka lewat Google Drive.</p>" : f.mimeType === "application/pdf" ? '<iframe src="' + f.dataUrl + '"></iframe>' : '<img src="' + f.dataUrl + '" alt="">') +
-          (f.url ? '<p class="small"><a href="' + esc(f.url) + '" target="_blank" rel="noopener">Buka di Google Drive</a></p>' : "");
+        // data: URL → blob: URL (PDF di iframe & "buka di tab baru" lebih andal dengan blob)
+        let src = "";
+        if (f.dataUrl) {
+          const b64 = f.dataUrl.slice(f.dataUrl.indexOf(",") + 1), bin = atob(b64), u8 = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          if (fv.dataset.blob) URL.revokeObjectURL(fv.dataset.blob);
+          src = fv.dataset.blob = URL.createObjectURL(new Blob([u8], { type: f.mimeType }));
+        }
+        const links = [src ? '<a href="' + src + '" target="_blank" rel="noopener">↗ Buka di tab baru</a>' : "",
+          src ? '<a href="' + src + '" download="' + esc(r.id + "_" + a) + '">⬇ Unduh</a>' : "",
+          f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">Buka di Google Drive</a>' : ""].filter(Boolean).join(" · ");
+        fv.innerHTML = '<div class="file-head"><b>' + esc(label) + "</b><span class=\"small\">" + links + "</span></div>" +
+          (!src ? '<p class="small muted">File ' + esc(f.name || "tugas") + " dibuka lewat Google Drive.</p>"
+            : f.mimeType === "application/pdf" ? '<iframe src="' + src + '"></iframe>'
+            : '<a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + esc(label) + '"></a>');
+        fv.scrollIntoView({ block: "nearest" });
       } else if (a === "resend") {
         await API.resend(key, r.id); msg("✓ Email kode akses dikirim ulang ke " + esc(r.email), "alert-ok");
       } else if (a === "delete") {
@@ -428,7 +446,7 @@
         else msg("✓ Disimpan.", "alert-ok");
         return;
       }
-    } catch (ex) { msg(esc(ex.message), "alert-err"); }
+    } catch (ex) { msg(esc(ex.message), "alert-err"); $("dlgMsg").scrollIntoView({ behavior: "smooth", block: "center" }); if (["proof", "ktm", "book", "task"].includes(a)) $("fileView").innerHTML = ""; }
     btn.disabled = false;
   }
 
