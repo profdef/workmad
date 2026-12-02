@@ -11,7 +11,7 @@ if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location
 window.APP_CONFIG = {
   // Versi rilis — naikkan bersamaan dengan version.json setiap kali situs diperbarui,
   // agar browser peserta otomatis memuat ulang halaman versi terbaru (bukan dari cache).
-  APP_VERSION: "2026.11.28-1",
+  APP_VERSION: "2026.12.02-1",
 
   // URL Web App Google Apps Script (lihat README).
   // Biarkan kosong "" untuk MODE DEMO (data disimpan di browser saja).
@@ -26,7 +26,7 @@ window.APP_CONFIG = {
     instructor: "Prof. Defriman Djafri, SKM, MKM, PhD",
     signature: "assets/brand/ttd-narasumber.png", // tanda tangan narasumber di sertifikat (PNG transparan)
     email: "info@publichealth.id",          // email resmi penyelenggara (footer, invoice, kuitansi)
-    closeDate: "2026-12-03", // pendaftaran ditutup setelah tanggal ini (YYYY-MM-DD, WIB)
+    closeDate: "2026-12-04", // pendaftaran ditutup setelah tanggal ini (YYYY-MM-DD, WIB)
   },
 
   // Penyelenggara (logo & moto dari https://publichealth.id)
